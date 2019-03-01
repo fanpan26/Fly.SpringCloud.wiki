@@ -1,6 +1,6 @@
 ## Welcome to the Fly.SpringCloud wiki!
 
-#### `SpringCloud + Layui.Fly` 社区模板实现的一个社区网站.抱着学习`SpringCloud`的目的，会将`SpringCloud`中的各个组件应用上去。
+ `SpringCloud + Layui.Fly` 社区模板实现的一个社区网站.抱着学习`SpringCloud`的目的，会将`SpringCloud`中的各个组件应用上去。
 
 * Eureka：各个服务启动时，Eureka Client都会将服务注册到Eureka Server，并且Eureka Client还可以反过来从Eureka Server拉取注册表，从而知道其他服务在哪里
 * Ribbon：服务间发起请求的时候，基于Ribbon做负载均衡，从一个服务的多台机器中选择一台
