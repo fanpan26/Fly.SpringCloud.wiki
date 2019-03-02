@@ -10,3 +10,4 @@
 
 ## 参考文档
 * https://cloud.spring.io/spring-cloud-netflix/single/spring-cloud-netflix.html
+* https://cloud.spring.io/spring-cloud-static/Finchley.SR2/single/spring-cloud.html
