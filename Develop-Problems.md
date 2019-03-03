@@ -39,3 +39,4 @@ management:
       exposure:
         include: '*'
 ```
+访问：http://localhost:8081/actuator/refresh （POST）
