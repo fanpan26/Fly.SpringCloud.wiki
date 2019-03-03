@@ -23,3 +23,4 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 }
 ```
+#### 2.`Config Client`访问`CONFIG-CLIENT-SERVER/refresh`为什么会返回404?
