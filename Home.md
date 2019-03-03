@@ -11,3 +11,8 @@
 ## 参考文档
 * https://cloud.spring.io/spring-cloud-netflix/single/spring-cloud-netflix.html
 * https://cloud.spring.io/spring-cloud-static/Finchley.SR2/single/spring-cloud.html
+## 版本信息
+* SpringBoot 2.1.3.RELEASE
+* SpringCloud Greenwich.RELEASE
+---
+高版本有各种不兼容的问题，并且使用方式有i经改变，网上的博客大部分已经过期，想要最直接的学新版本的东西，还是要去看官方文档
