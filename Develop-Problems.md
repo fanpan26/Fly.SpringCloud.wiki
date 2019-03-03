@@ -23,7 +23,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 }
 ```
-#### 2.`Config Client`访问`CONFIG-CLIENT-SERVER/refresh`为什么会返回404?
+#### 3.`Config Client`访问`CONFIG-CLIENT-SERVER/refresh`为什么会返回404?
 先确定是否引入`spring-boot-starter-actuator`
 ```
    <dependency>
@@ -40,3 +40,99 @@ management:
         include: '*'
 ```
 访问：http://localhost:8081/actuator/refresh （POST）
+#### 4. `spring-cloud-starter-cbus-amqp`引入项目之后，启动报错：
+```
+Failed to introspect Class [org.springframework.cloud.stream.config.BindingServiceConfiguration] from ClassLoader [sun.misc.Launcher$AppClassLoader@18b4aac2]
+
+```
+解决办法：版本不兼容导致。版本兼容情况参考：
+```
+{
+	"git": {
+		"commit": {
+			"time": "2019-03-01T08:09:44Z",
+			"id": "9ac9c9f"
+		},
+		"branch": "9ac9c9f14a24dccd2055df397b0400a1c63ac351"
+	},
+	"build": {
+		"version": "0.0.1-SNAPSHOT",
+		"artifact": "start-site",
+		"name": "start.spring.io website",
+		"versions": {
+			"initializr": "0.8.0.BUILD-SNAPSHOT",
+			"spring-boot": "2.1.3.RELEASE"
+		},
+		"group": "io.spring.start",
+		"time": "2019-03-01T10:40:38.173Z"
+	},
+	"bom-ranges": {
+		"azure": {
+			"0.2.4": "Spring Boot >=1.5.4.RELEASE and <2.0.0.RELEASE",
+			"2.0.10": "Spring Boot >=2.0.0.RELEASE and <2.1.0.RELEASE",
+			"2.1.2": "Spring Boot >=2.1.0.RELEASE"
+		},
+		"codecentric-spring-boot-admin": {
+			"1.5.7": "Spring Boot >=1.5.9.RELEASE and <2.0.0.M1",
+			"2.0.5": "Spring Boot >=2.0.0.M1 and <2.1.0.M1",
+			"2.1.3": "Spring Boot >=2.1.0.M1"
+		},
+		"spring-cloud": {
+			"Edgware.SR5": "Spring Boot >=1.5.0.RELEASE and <=1.5.19.RELEASE",
+			"Edgware.BUILD-SNAPSHOT": "Spring Boot >=1.5.999.BUILD-SNAPSHOT and <2.0.0.M1",
+			"Finchley.M2": "Spring Boot >=2.0.0.M3 and <2.0.0.M5",
+			"Finchley.M3": "Spring Boot >=2.0.0.M5 and <=2.0.0.M5",
+			"Finchley.M4": "Spring Boot >=2.0.0.M6 and <=2.0.0.M6",
+			"Finchley.M5": "Spring Boot >=2.0.0.M7 and <=2.0.0.M7",
+			"Finchley.M6": "Spring Boot >=2.0.0.RC1 and <=2.0.0.RC1",
+			"Finchley.M7": "Spring Boot >=2.0.0.RC2 and <=2.0.0.RC2",
+			"Finchley.M9": "Spring Boot >=2.0.0.RELEASE and <=2.0.0.RELEASE",
+			"Finchley.RC1": "Spring Boot >=2.0.1.RELEASE and <2.0.2.RELEASE",
+			"Finchley.RC2": "Spring Boot >=2.0.2.RELEASE and <2.0.3.RELEASE",
+			"Finchley.SR3": "Spring Boot >=2.0.3.RELEASE and <2.0.999.BUILD-SNAPSHOT",
+			"Finchley.BUILD-SNAPSHOT": "Spring Boot >=2.0.999.BUILD-SNAPSHOT and <2.1.0.M3",
+			"Greenwich.M1": "Spring Boot >=2.1.0.M3 and <2.1.0.RELEASE",
+			"Greenwich.RELEASE": "Spring Boot >=2.1.0.RELEASE and <2.1.4.BUILD-SNAPSHOT",
+			"Greenwich.BUILD-SNAPSHOT": "Spring Boot >=2.1.4.BUILD-SNAPSHOT"
+		},
+		"spring-cloud-services": {
+			"1.6.6.RELEASE": "Spring Boot >=1.5.0.RELEASE and <=1.5.999.BUILD-SNAPSHOT",
+			"2.0.3.RELEASE": "Spring Boot >=2.0.0.RELEASE and <=2.0.999.BUILD-SNAPSHOT",
+			"2.1.0.RELEASE": "Spring Boot >=2.1.0.RELEASE"
+		},
+		"spring-statemachine": {
+			"2.0.0.M4": "Spring Boot >=2.0.0.RC1 and <=2.0.0.RC1",
+			"2.0.0.M5": "Spring Boot >=2.0.0.RC2 and <=2.0.0.RC2",
+			"2.0.1.RELEASE": "Spring Boot >=2.0.0.RELEASE"
+		},
+		"vaadin": {
+			"8.7.0": "Spring Boot >=1.5.0.RELEASE and <2.0.0.M1",
+			"10.0.11": "Spring Boot >=2.0.0.M1 and <2.1.0.M1",
+			"12.0.7": "Spring Boot >=2.1.0.M1"
+		}
+	},
+	"dependency-ranges": {
+		"cxf-jaxrs": {
+			"3.2.5": "Spring Boot >=1.5.0.RELEASE and <2.1.0.M1"
+		},
+		"ratpack": {
+			"1.1.1": "Spring Boot >=1.5.0.RELEASE and <2.0.0.M1"
+		},
+		"okta": {
+			"1.1.0": "Spring Boot >=2.1.2.RELEASE"
+		},
+		"mybatis": {
+			"1.3.3": "Spring Boot >=1.5.0.RELEASE and <2.0.0.RELEASE",
+			"2.0.0": "Spring Boot >=2.0.0.RELEASE"
+		},
+		"open-service-broker": {
+			"2.1.0.RELEASE": "Spring Boot >=2.0.0.RELEASE"
+		},
+		"camel": {
+			"2.21.4": "Spring Boot >=1.5.0.RELEASE and <2.0.0.M1",
+			"2.22.2": "Spring Boot >=2.0.0.M1 and <2.1.0.M1",
+			"2.23.1": "Spring Boot >=2.1.0.M1"
+		}
+	}
+}
+```
