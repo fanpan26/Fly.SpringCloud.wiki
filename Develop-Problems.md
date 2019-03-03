@@ -24,3 +24,18 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 #### 2.`Config Client`访问`CONFIG-CLIENT-SERVER/refresh`为什么会返回404?
+先确定是否引入`spring-boot-starter-actuator`
+```
+   <dependency>
+     <groupId>org.springframework.boot</groupId>
+     <artifactId>spring-boot-starter-actuator</artifactId>
+   </dependency>
+```
+`SpringBoot2.0+`方式和`SpringBoot1.0+`不一样，由于项目使用的是2.0，所以配置方式如下：`Config Server`,`Config Client`的`bootstrap.yml`都加上
+```
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+```
