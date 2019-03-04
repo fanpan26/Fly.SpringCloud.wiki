@@ -153,9 +153,12 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
+        //禁用csrf
+        http.csrf().disable();
         http.authorizeRequests().anyRequest().authenticated().and().httpBasic();
     }
 }
 ```
+这里需要注意的是，如果使用`restClient`或者`curl`的方式，要增加 `http.csrf().disable();`否则还是无法刷新配置。
 
 
