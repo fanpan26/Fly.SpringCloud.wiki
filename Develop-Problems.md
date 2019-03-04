@@ -160,5 +160,23 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 这里需要注意的是，如果使用`restClient`或者`curl`的方式，要增加 `http.csrf().disable();`否则还是无法刷新配置。
-
+#### 6. `Springboot Thymeleaf`使用`layout`死活加载不上`header`和`footer`，怎么回事？
+```
+<body>
+<div th:replace="fragments/header::header"></div>
+<div layout:fragment="content" id="content" >123456</div>
+<div th:replace="fragments/footer::footer"></div>
+</body>
+```
+其他页面引入
+```
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.w3.org/1999/xhtml" layout:decorator="layout">
+<head th:include="layout :: htmlhead" th:with="title='fly-layui'"></head>
+<body>
+<div layout:fragment="content"></div>
+</body>
+</html>
+```
+访问页面的时候只会展示`content`中的内容，引入的`header`，`footer`全都消失不见，为啥呢？？？
 
