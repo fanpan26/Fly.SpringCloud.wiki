@@ -180,7 +180,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 ```
 访问页面的时候只会展示`content`中的内容，引入的`header`，`footer`全都消失不见，为啥呢？？？
 ---
-回答：**的`SpringBoot2.1.3`版本的`spring-boot-starter-thymeleaf`不包含`thymeleaf-layout-dialect`包。引入问题解决：
+回答：`SpringBoot2.1.3`版本的`spring-boot-starter-thymeleaf`不包含`thymeleaf-layout-dialect`包。引入问题解决：
 ```
  <dependency>
     <groupId>nz.net.ultraq.thymeleaf</groupId>
