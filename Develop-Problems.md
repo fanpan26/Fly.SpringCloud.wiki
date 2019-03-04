@@ -136,3 +136,26 @@ Failed to introspect Class [org.springframework.cloud.stream.config.BindingServi
 	}
 }
 ```
+#### 5. `Config Server`增加`Http Basic`认证，访问`/actuator/bus-refresh` 出现`403`问题?
+首先，配置文件添加：
+```
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+```
+另外，开启`http basic`认证方式为：
+```
+@EnableWebSecurity
+@Configuration
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+        http.authorizeRequests().anyRequest().authenticated().and().httpBasic();
+    }
+}
+```
+
+
