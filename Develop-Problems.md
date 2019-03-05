@@ -178,7 +178,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 </body>
 </html>
 ```
-访问页面的时候只会展示`content`中的内容，引入的`header`，`footer`全都消失不见，为啥呢？？？
+#### 7.访问页面的时候只会展示`content`中的内容，引入的`header`，`footer`全都消失不见，为啥呢？？？
 ---
 回答：`SpringBoot2.1.3`版本的`spring-boot-starter-thymeleaf`不包含`thymeleaf-layout-dialect`包。引入问题解决：
 ```
@@ -188,8 +188,26 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     <version>2.3.0</version>
  </dependency>
 ```
-#### 7. 使用`mybatis-spring-boot-starter` `JDBC` 报以下异常的处理方式？
+#### 8. 使用`mybatis-spring-boot-starter` `JDBC` 报以下异常的处理方式？
 ```
-{"timestamp":"2019-03-05T14:01:17.744+0000","status":500,"error":"Internal Server Error","message":"nested exception is org.apache.ibatis.exceptions.PersistenceException: \r\n### Error querying database.  Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.\r\n### The error may exist in com/fyp/fly/services/account/repositories/mapper/AccountMapper.java (best guess)\r\n### The error may involve com.fyp.fly.services.account.repositories.mapper.AccountMapper.loginByAccount\r\n### The error occurred while executing a query\r\n### Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.","path":"/account/login"}
+{
+	"timestamp": "2019-03-05T14:01:17.744+0000",
+	"status": 500,
+	"error": "Internal Server Error",
+	"message": "nested exception is org.apache.ibatis.exceptions.PersistenceException: \r\n### Error querying database.  Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.\r\n### The error may exist in com/fyp/fly/services/account/repositories/mapper/AccountMapper.java (best guess)\r\n### The error may involve com.fyp.fly.services.account.repositories.mapper.AccountMapper.loginByAccount\r\n### The error occurred while executing a query\r\n### Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.",
+	"path": "/account/login"
+}
 ```
+---
 解决方法：连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8 `
+
+#### 9.以下异常如何解决？
+```
+org.apache.ibatis.binding.BindingException: Parameter 'loginName' not found. Available parameters are [arg1, arg0, param1, param2] 
+```
+---
+解决方法：`sql`参数改为`arg0 arg1`或者，增加`@Param("name")`
+```
+@Select("select id from fly_account where login_name=#{loginName} and login_pwd=#{loginPwd}")
+Long loginByAccount(@Param("loginName") String loginName,@Param("loginPwd") String loginPwd);
+```
