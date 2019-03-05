@@ -188,3 +188,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     <version>2.3.0</version>
  </dependency>
 ```
+#### 7. 使用`mybatis-spring-boot-starter` `JDBC` 报以下异常的处理方式？
+```
+{"timestamp":"2019-03-05T14:01:17.744+0000","status":500,"error":"Internal Server Error","message":"nested exception is org.apache.ibatis.exceptions.PersistenceException: \r\n### Error querying database.  Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.\r\n### The error may exist in com/fyp/fly/services/account/repositories/mapper/AccountMapper.java (best guess)\r\n### The error may involve com.fyp.fly.services.account.repositories.mapper.AccountMapper.loginByAccount\r\n### The error occurred while executing a query\r\n### Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.","path":"/account/login"}
+```
+解决方法：连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8 `
