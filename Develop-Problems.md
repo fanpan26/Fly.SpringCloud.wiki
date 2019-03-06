@@ -6,11 +6,11 @@
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 ```
-**答：**导致`security`在没有配置任何拦截的情况下执行默认拦截器。去掉引用，然后 `maven-reimport`即可
+**答：** 导致`security`在没有配置任何拦截的情况下执行默认拦截器。去掉引用，然后 `maven-reimport`即可
 总结：starter不能乱用。会自动加载某些功能。
 #### 2.**问：**`Eureka Client`为什么注册出现错误：401?
 ---
-**答：**`SpringCloud`版本问题，注意区别。新版的需要增加相应的配置类
+**答：** `SpringCloud`版本问题，注意区别。新版的需要增加相应的配置类
 ```
 @EnableWebSecurity
 @Configuration
@@ -26,7 +26,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 ```
 #### 3.**问：**`Config Client`访问`CONFIG-CLIENT-SERVER/refresh`为什么会返回404?
 ---
-**答：**先确定是否引入`spring-boot-starter-actuator`
+**答：** 先确定是否引入`spring-boot-starter-actuator`
 ```
    <dependency>
      <groupId>org.springframework.boot</groupId>
@@ -48,7 +48,7 @@ Failed to introspect Class [org.springframework.cloud.stream.config.BindingServi
 
 ```
 ---
-**答：**解决办法：版本不兼容导致。版本兼容情况参考：
+**答：** 解决办法：版本不兼容导致。版本兼容情况参考：
 ```
 {
 	"git": {
