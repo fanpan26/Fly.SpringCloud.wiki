@@ -1,4 +1,4 @@
-#### 1.`Eureka`客户端(fyl-user-service)无法调用`Controller`方法，莫名其妙跳到 `/login`
+#### 1.**问：**`Eureka`客户端(fyl-user-service)无法调用`Controller`方法，莫名其妙跳到 `/login`
 由于之前在父pom.xml中引入了
 ```
         <dependency>
@@ -6,10 +6,11 @@
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 ```
-导致`security`在没有配置任何拦截的情况下执行默认拦截器。去掉引用，然后 `maven-reimport`即可
+**答：**导致`security`在没有配置任何拦截的情况下执行默认拦截器。去掉引用，然后 `maven-reimport`即可
 总结：starter不能乱用。会自动加载某些功能。
-#### 2.`Eureka Client`为什么注册出现错误：401?
-`SpringCloud`版本问题，注意区别。新版的需要增加相应的配置类
+#### 2.**问：**`Eureka Client`为什么注册出现错误：401?
+---
+**答：**`SpringCloud`版本问题，注意区别。新版的需要增加相应的配置类
 ```
 @EnableWebSecurity
 @Configuration
@@ -23,8 +24,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 }
 ```
-#### 3.`Config Client`访问`CONFIG-CLIENT-SERVER/refresh`为什么会返回404?
-先确定是否引入`spring-boot-starter-actuator`
+#### 3.**问：**`Config Client`访问`CONFIG-CLIENT-SERVER/refresh`为什么会返回404?
+---
+**答：**先确定是否引入`spring-boot-starter-actuator`
 ```
    <dependency>
      <groupId>org.springframework.boot</groupId>
@@ -40,12 +42,13 @@ management:
         include: '*'
 ```
 访问：http://localhost:8081/actuator/refresh （POST）
-#### 4. `spring-cloud-starter-cbus-amqp`引入项目之后，启动报错：
+#### 4.**问：** `spring-cloud-starter-cbus-amqp`引入项目之后，启动报错：
 ```
 Failed to introspect Class [org.springframework.cloud.stream.config.BindingServiceConfiguration] from ClassLoader [sun.misc.Launcher$AppClassLoader@18b4aac2]
 
 ```
-解决办法：版本不兼容导致。版本兼容情况参考：
+---
+**答：**解决办法：版本不兼容导致。版本兼容情况参考：
 ```
 {
 	"git": {
@@ -136,8 +139,10 @@ Failed to introspect Class [org.springframework.cloud.stream.config.BindingServi
 	}
 }
 ```
-#### 5. `Config Server`增加`Http Basic`认证，访问`/actuator/bus-refresh` 出现`403`问题?
-首先，配置文件添加：
+#### 5. **问：**`Config Server`增加`Http Basic`认证，访问`/actuator/bus-refresh` 出现`403`问题?
+---
+
+**答：**首先，配置文件添加：
 ```
 management:
   endpoints:
@@ -160,7 +165,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 这里需要注意的是，如果使用`restClient`或者`curl`的方式，要增加 `http.csrf().disable();`否则还是无法刷新配置。
-#### 6. `Springboot Thymeleaf`使用`layout`死活加载不上`header`和`footer`，怎么回事？
+#### 6.**问：** `Springboot Thymeleaf`使用`layout`死活加载不上`header`和`footer`，怎么回事？
 ```
 <body>
 <div th:replace="fragments/header::header"></div>
@@ -178,9 +183,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 </body>
 </html>
 ```
-#### 7.访问页面的时候只会展示`content`中的内容，引入的`header`，`footer`全都消失不见，为啥呢？？？
 ---
-回答：`SpringBoot2.1.3`版本的`spring-boot-starter-thymeleaf`不包含`thymeleaf-layout-dialect`包。引入问题解决：
+**答：**`SpringBoot2.1.3`版本的`spring-boot-starter-thymeleaf`不包含`thymeleaf-layout-dialect`包。引入问题解决：
 ```
  <dependency>
     <groupId>nz.net.ultraq.thymeleaf</groupId>
@@ -188,7 +192,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     <version>2.3.0</version>
  </dependency>
 ```
-#### 8. 使用`mybatis-spring-boot-starter` `JDBC` 报以下异常的处理方式？
+#### 7.**问：** 使用`mybatis-spring-boot-starter` `JDBC` 报以下异常的处理方式？
 ```
 {
 	"timestamp": "2019-03-05T14:01:17.744+0000",
@@ -199,15 +203,32 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 ---
-解决方法：连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8 `
+**答：**连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8 `
 
-#### 9.以下异常如何解决？
+#### 9.**问：**以下异常如何解决？
 ```
 org.apache.ibatis.binding.BindingException: Parameter 'loginName' not found. Available parameters are [arg1, arg0, param1, param2] 
 ```
 ---
-解决方法：`sql`参数改为`arg0 arg1`或者，增加`@Param("name")`
+**答：**`sql`参数改为`arg0 arg1`或者，增加`@Param("name")`
 ```
 @Select("select id from fly_account where login_name=#{loginName} and login_pwd=#{loginPwd}")
 Long loginByAccount(@Param("loginName") String loginName,@Param("loginPwd") String loginPwd);
 ```
+#### 10.**问：**`Spring Boot`使用`redirect:page`跳转如何隐式传参？
+---
+**答：**可以通过`RedirectAttributes`解决。示例代码：
+```
+ public String login(RedirectAttributes redirect) {
+            redirect.addFlashAttribute("errMsg",result.getMsg());
+            return "redirect:login";   
+    }
+```
+接收参数代码：
+```
+ java.util.Map<String,?> map = RequestContextUtils.getInputFlashMap(request);
+        if(map != null) {
+            Object paramFromPrePage = map.get("param");
+        }
+```
+
