@@ -1,3 +1,4 @@
+
 #### 1.**问：**`Eureka`客户端(fyl-user-service)无法调用`Controller`方法，莫名其妙跳到 `/login`
 **答：** 由于之前在父pom.xml中引入了`spring-boot-starter-security`,导致`security`在没有配置任何拦截的情况下执行默认拦截器。去掉引用，然后 `maven-reimport`即可
 总结：starter不能乱用。会自动加载某些功能。
@@ -8,7 +9,7 @@
 ***
 
         </dependency>
-``` 
+```
 ---
 #### 2.**问：**`Eureka Client`为什么注册出现错误：401?
 
@@ -195,7 +196,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 ---
 #### 7.**问：**以下异常如何解决？
 ```
-org.apache.ibatis.binding.BindingException: Parameter 'loginName' not found. Available parameters are [arg1, arg0, param1, param2] 
+org.apache.ibatis.binding.BindingException: Parameter 'loginName' not found. Available parameters are [arg1, arg0, param1, param2]
 ```
 **答：** `sql`参数改为`arg0 arg1`或者，增加`@Param("name")`
 ```
@@ -208,7 +209,7 @@ Long loginByAccount(@Param("loginName") String loginName,@Param("loginPwd") Stri
 ```
  public String login(RedirectAttributes redirect) {
             redirect.addFlashAttribute("errMsg",result.getMsg());
-            return "redirect:login";   
+            return "redirect:login";
     }
 ```
 接收参数代码：
@@ -219,7 +220,5 @@ Long loginByAccount(@Param("loginName") String loginName,@Param("loginPwd") Stri
         }
 ```
 ---
-#### 7.**问：** 使用`mybatis-spring-boot-starter` `JDBC` 报异常`You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.`的处理方式？
----
-**答：** `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
----
+#### 9.**问：** 使用`mybatis-spring-boot-starter` `JDBC` 报异常`You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.`的处理方式？
+答：连接字符串增加`serverTimezone` :`jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
