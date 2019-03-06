@@ -203,7 +203,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 	"path": "/account/login"
 }
 ```
-**答：** 连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8 `
+**答：**连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
 ---
 #### 9.**问：**以下异常如何解决？
 ```
