@@ -149,7 +149,7 @@ management:
       exposure:
         include: '*'
 ```
-另外，开启`http basic`认证方式为：
+另外，开启`http basic`认证方式为`httpbasic`,这里需要注意的是，如果使用`restClient`或者`curl`的方式，要增加 `http.csrf().disable();`否则还是无法刷新配置。
 ```
 @EnableWebSecurity
 @Configuration
@@ -163,7 +163,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 }
 ```
-这里需要注意的是，如果使用`restClient`或者`curl`的方式，要增加 `http.csrf().disable();`否则还是无法刷新配置。
 ---
 #### 6.**问：** `Springboot Thymeleaf`使用`layout`死活加载不上`header`和`footer`，怎么回事？
 ```
@@ -192,16 +191,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
  </dependency>
 ```
 ---
-#### 7.**问：** 使用`mybatis-spring-boot-starter` `JDBC` 报以下异常的处理方式？
-```
-{
-	"timestamp": "2019-03-05T14:01:17.744+0000",
-	"status": 500,
-	"error": "Internal Server Error",
-	"message": "nested exception is org.apache.ibatis.exceptions.PersistenceException: \r\n### Error querying database.  Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.\r\n### The error may exist in com/fyp/fly/services/account/repositories/mapper/AccountMapper.java (best guess)\r\n### The error may involve com.fyp.fly.services.account.repositories.mapper.AccountMapper.loginByAccount\r\n### The error occurred while executing a query\r\n### Cause: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.",
-	"path": "/account/login"
-}
-```
+#### 7.**问：** 使用`mybatis-spring-boot-starter` `JDBC` 报异常`You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.`的处理方式？
 **答：** 连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
 ---
 #### 9.**问：**以下异常如何解决？
