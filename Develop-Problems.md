@@ -224,4 +224,4 @@ Long loginByAccount(@Param("loginName") String loginName,@Param("loginPwd") Stri
 ```
 You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support
 ```
-**答：**连接字符串增加`serverTimezone` :`jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
+**答：** 连接字符串增加`serverTimezone` :`jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
