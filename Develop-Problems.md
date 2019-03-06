@@ -142,7 +142,7 @@ Failed to introspect Class [org.springframework.cloud.stream.config.BindingServi
 #### 5. **问：**`Config Server`增加`Http Basic`认证，访问`/actuator/bus-refresh` 出现`403`问题?
 ---
 
-**答：**首先，配置文件添加：
+**答：** 首先，配置文件添加：
 ```
 management:
   endpoints:
@@ -184,7 +184,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 </html>
 ```
 ---
-**答：**`SpringBoot2.1.3`版本的`spring-boot-starter-thymeleaf`不包含`thymeleaf-layout-dialect`包。引入问题解决：
+**答：** `SpringBoot2.1.3`版本的`spring-boot-starter-thymeleaf`不包含`thymeleaf-layout-dialect`包。引入问题解决：
 ```
  <dependency>
     <groupId>nz.net.ultraq.thymeleaf</groupId>
@@ -203,21 +203,21 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 ---
-**答：**连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8 `
+**答：** 连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8 `
 
 #### 9.**问：**以下异常如何解决？
 ```
 org.apache.ibatis.binding.BindingException: Parameter 'loginName' not found. Available parameters are [arg1, arg0, param1, param2] 
 ```
 ---
-**答：**`sql`参数改为`arg0 arg1`或者，增加`@Param("name")`
+**答：** `sql`参数改为`arg0 arg1`或者，增加`@Param("name")`
 ```
 @Select("select id from fly_account where login_name=#{loginName} and login_pwd=#{loginPwd}")
 Long loginByAccount(@Param("loginName") String loginName,@Param("loginPwd") String loginPwd);
 ```
 #### 10.**问：**`Spring Boot`使用`redirect:page`跳转如何隐式传参？
 ---
-**答：**可以通过`RedirectAttributes`解决。示例代码：
+**答：** 可以通过`RedirectAttributes`解决。示例代码：
 ```
  public String login(RedirectAttributes redirect) {
             redirect.addFlashAttribute("errMsg",result.getMsg());
