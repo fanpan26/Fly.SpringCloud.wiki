@@ -220,7 +220,6 @@ Long loginByAccount(@Param("loginName") String loginName,@Param("loginPwd") Stri
 ```
 ---
 #### 7.**问：** 使用`mybatis-spring-boot-starter` `JDBC` 报异常`You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.`的处理方式？
-```
-```
+---
 **答：** `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
 ---
