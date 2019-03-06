@@ -6,9 +6,9 @@
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 ```
----
 **答：** 导致`security`在没有配置任何拦截的情况下执行默认拦截器。去掉引用，然后 `maven-reimport`即可
 总结：starter不能乱用。会自动加载某些功能。
+---
 #### 2.**问：**`Eureka Client`为什么注册出现错误：401?
 
 **答：** `SpringCloud`版本问题，注意区别。新版的需要增加相应的配置类
@@ -203,7 +203,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 	"path": "/account/login"
 }
 ```
-**答：**连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
+**答：** 连接字符串增加时区信息 `jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
 ---
 #### 9.**问：**以下异常如何解决？
 ```
