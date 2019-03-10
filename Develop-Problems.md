@@ -223,7 +223,7 @@ Long loginByAccount(@Param("loginName") String loginName,@Param("loginPwd") Stri
 You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support
 ```
 **答：** 连接字符串增加`serverTimezone` :`jdbc:mysql://localhost:3306/fly?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8`
----
+
 #### 10.**问:** 为什么 `GATEWAY-SERVER`/routes 为 404 ?
 **答:** 首先`management.security.enabled`配置方式已经过期，另外需要配置
 ```
