@@ -242,3 +242,18 @@ management:
 	"/fly-config-server/**": "fly-config-server"
 }
 ```
+---
+#### 11.**问**:如何注入静态变量？
+**答:** 
+```
+@Component
+public class ContextUtils {
+
+    private static RedisTemplate<String,String> redisTemplate;
+
+    @Autowired
+    public void setRedisTemplate(RedisTemplate<String,String> redisTemplate){
+        ContextUtils.redisTemplate = redisTemplate;
+    }
+}
+```
